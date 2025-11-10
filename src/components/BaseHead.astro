@@ -1,6 +1,5 @@
 ---
-// 导入全局 CSS 文件，使其在所有页面通过 <BaseHead /> 组件生效
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
 // 导入类型定义（可选，用于 TypeScript 类型检查）
 import type { ImageMetadata } from 'astro';
 // 导入站点常量，例如网站标题
@@ -19,6 +18,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // 从 Astro.props 获取实际传入的页面数据，如果未传入 image，则使用默认占位图
 const { title, description} = Astro.props;
 ---
+
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />

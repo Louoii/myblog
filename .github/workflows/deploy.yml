@@ -57,3 +57,6 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+#git add .
+#git commit -m "add github pages deploy workflow"
+#git push

@@ -1,3 +1,6 @@
+---
+import Star from "../assets/start.png"
+---
 <html lang="en">
 <link rel="stylesheet" href="/src/styles/global.css">
 <style>
@@ -8,7 +11,7 @@
         align-items: center;
         height: 100vh;
         margin: 0;
-        background: url("/assets/start.png") no-repeat center center fixed;
+        background:
         background-size: cover;
 }
     h1{
@@ -25,7 +28,7 @@
     <meta charset="UTF-8">
     <title>Start Page</title>
 </head>
-<body>
+<body style=`background:url(${Star})`>
     <h1>点击任意位置继续</h1>
     <script>
         document.addEventListener("click", () => {
