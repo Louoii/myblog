@@ -1,5 +1,6 @@
 ---
 import Base from'../layouts/Base.astro'
+import Hiro_default from "../assets/Hiro_default.png"
 ---
 <style>
   a{
@@ -102,12 +103,12 @@ import Base from'../layouts/Base.astro'
   </style>
 <Base/>
 <div class="information">
-  <img src="/assets/background.png" alt="头像" class="avatar">
+  <img src={Hiro_default.src} alt="头像" class="avatar">
   <a href="https://space.bilibili.com/1585405097?spm_id_from=333.1007.0.0" class="user-link">LouYu0-0</a>
 </div>
 
 <div class="chat-box">
-  <img id="HiroImg" src="/assets/Hiro_default.png" alt="Hiro" />
+  <img src={Hiro_default.src} alt="Hiro" />
   <textarea id="input" placeholder="输入（Enter键入）"></textarea>
   <button id="sendBtn"></button>
   <div id="output" class="response">
