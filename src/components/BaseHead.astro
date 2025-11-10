@@ -1,0 +1,60 @@
+---
+// 导入全局 CSS 文件，使其在所有页面通过 <BaseHead /> 组件生效
+import '../styles/global.css';
+// 导入类型定义（可选，用于 TypeScript 类型检查）
+import type { ImageMetadata } from 'astro';
+// 导入站点常量，例如网站标题
+import { SITE_TITLE } from '../consts';
+
+// 定义组件 Props 类型
+interface Props {
+	title: string;
+	description: string;
+	image?: ImageMetadata;
+}
+
+// 生成规范化的 canonical URL（当前页面的完整 URL）
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+
+// 从 Astro.props 获取实际传入的页面数据，如果未传入 image，则使用默认占位图
+const { title, description} = Astro.props;
+---
+
+<!-- Global Metadata -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<link
+	rel="alternate"
+	type="application/rss+xml"
+	title={SITE_TITLE}
+	href={new URL('rss.xml', Astro.site)}
+/>
+<meta name="generator" content={Astro.generator} />
+
+<!-- Font preloads -->
+<link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
+<link rel="preload" href="/fonts/atkinson-bold.woff" as="font" type="font/woff" crossorigin />
+
+<!-- Canonical URL -->
+<link rel="canonical" href={canonicalURL} />
+
+<!-- Primary Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+
+<!--&lt;!&ndash; Open Graph / Facebook &ndash;&gt;-->
+<!--<meta property="og:type" content="website" />-->
+<!--<meta property="og:url" content={Astro.url} />-->
+<!--<meta property="og:title" content={title} />-->
+<!--<meta property="og:description" content={description} />-->
+<!--<meta property="og:image" content={new URL(image.src, Astro.url)} />-->
+
+<!--&lt;!&ndash; Twitter &ndash;&gt;-->
+<!--<meta property="twitter:card" content="summary_large_image" />-->
+<!--<meta property="twitter:url" content={Astro.url} />-->
+<!--<meta property="twitter:title" content={title} />-->
+<!--<meta property="twitter:description" content={description} />-->
+<!--<meta property="twitter:image" content={new URL(image.src, Astro.url)} />-->

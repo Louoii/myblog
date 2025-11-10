@@ -1,0 +1,140 @@
+---
+import { Image } from 'astro:assets'
+import {getCollection} from "astro:content";
+import FormattedDate from "./FormattedDate.astro";
+const posts=(await getCollection("blog")).sort(
+    (a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf())
+---
+<div class="blog_list">
+    {
+      posts.map((post) => (
+        <a class="blog" href={`/blog/${post.id}`}>
+          <div class="left-content">
+            <h4 class="title">{post.data.title}</h4>
+            <h5 class="description">{post.data.description}</h5>
+            <p class="date">
+              <FormattedDate date={post.data.pubDate} />
+            </p>
+          </div>
+          <div class="right-content">
+            {post.data.heroImage && (
+              <Image
+                width={600}
+                height={300}
+                src={post.data.heroImage}
+                alt=""
+              />
+            )}
+          </div>
+        </a>
+      ))
+    }
+</div>
+<style>
+      /* 博客列表容器 */
+    .blog_list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        padding: 5px;
+        width: 100%;
+    }
+
+    /* 单个博客项 */
+    .blog {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 12px;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: rgba(0, 0, 0, 0.6); /* 白色背景，60% 不透明 */
+        text-decoration: none;
+        color: white;
+        //overflow: hidden; /* 防止子元素溢出撑开 */
+    }
+
+    .blog:hover {
+        filter: invert(1);
+    }
+
+    /* 左侧（文字区） */
+    .left-content {
+        flex: 0 1 60%;   /* 不超过 60%，可收缩 */
+        padding-right: 4px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    /* 右侧（图片区） */
+    .right-content {
+        flex: 0 1 40%;   /* 不超过 40% */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* 图片样式 */
+    .right-content img,
+    .right-content picture,
+    .right-content img[role="image"] {
+        width: 100%;
+        height: 100%;
+        max-width: 720px; /* 限制图片尺寸 */
+        max-height: 360px;
+        object-fit: cover;
+        border-radius: 6px;
+        display: block;
+    }
+
+    /* 文本样式与截断 */
+    .title {
+        color: white;
+        margin: 0;
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    .description {
+        color: white;
+        margin: 0;
+        font-size: 16px;
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2; /* 显示两行，超出省略 */
+        text-overflow: ellipsis;
+    }
+
+    .date {
+        margin: 0;
+        font-size: 12px;
+    }
+
+    /* 响应式：手机上下排列 */
+    @media (max-width: 760px) {
+        .blog {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .left-content {
+          flex-basis: auto;
+          width: 100%;
+        }
+
+        .right-content {
+          flex-basis: auto;
+          width: 100%;
+          margin-top: 10px;
+        }
+
+        .right-content img {
+          max-width: 100%;
+          max-height: none;
+          height: auto;
+        }
+    }
+</style>

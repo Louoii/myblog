@@ -1,0 +1,61 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import FormattedDate from '../../components/FormattedDate.astro';
+import Header from '../../components/Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+<html lang="en">
+	<head>
+		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.post-list{
+				margin-right: 5%;
+				margin-left: 5%;
+			}
+			.box:hover {
+				filter: invert(2);
+			}
+			.box{
+				border-radius: 8px;
+				background-color: rgba(0, 0, 0, 0.6);
+				color: white;
+				align-items: center;
+				padding:0 10px 0 10px;
+				display: flex;
+				justify-content:space-between;
+				text-decoration: none;
+				margin-bottom: 2px;
+			}
+			.title{
+				color: white;
+				font-size: 1em;
+
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="post-list">
+				<ul>
+					{
+						posts.map((post) => (
+							<a class="box" href={`/blog/${post.id}/`}>
+								<h4 class="title">{post.data.title}</h4>
+								<p class="date">
+									<FormattedDate date={post.data.pubDate}/>
+								</p>
+							</a>
+						))
+					}
+				</ul>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>

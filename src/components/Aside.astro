@@ -1,0 +1,161 @@
+---
+import Base from'../layouts/Base.astro'
+---
+<style>
+  a{
+    color: white;
+    text-decoration: none;
+  }
+  .information{
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    align-content: center;
+    flex-direction: column;
+    justify-content: center;
+    height: 220px;
+    gap: 5px;
+    background-color: rgba(0, 0, 0, 0.6);
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+  .avatar {
+	  width:120px;
+	  height: 120px;
+	  border-radius: 50%;
+	  object-fit: cover;
+	}
+  .chat-box {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    padding: 0;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  }
+  .chat-box {
+  display: flex;
+  justify-content: center; /* 水平居中 */
+  align-items: center;     /* 垂直居中 */
+  padding: 20px;           /* 内边距 */
+}
+  #HiroImg {
+    margin: 5px;
+    background: url("/assets/Hiro_background.png") center;
+    background-size: cover;
+  }
+
+  textarea {
+    min-height: 150px;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 3px solid #000000;
+    resize: none;
+  }
+  .response {
+    display: none; /* 默认隐藏 */
+    position: fixed;
+    top: 80%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 1080px;
+    max-width: 90%;
+    padding: 1rem;
+    background: white;
+    color: black;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    z-index: 1000;
+    align-content: flex-start;
+    align-items: center;
+    gap: 10px;
+  }
+  .response-popup button {
+    margin-top: 10px;
+    padding: 5px 12px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+  }
+      /* ===== 美化滚动条样式 ===== */
+  #output::-webkit-scrollbar {
+    width: 3px;                /* 滚动条宽度 */
+  }
+
+  #output::-webkit-scrollbar-track {
+    background: #f1f1f1;        /* 滚动条轨道颜色 */
+    border-radius: 4px;
+  }
+
+  #output::-webkit-scrollbar-thumb {
+    background: #e85858;           /* 滚动条滑块颜色 */
+    border-radius: 4px;
+  }
+
+  #output::-webkit-scrollbar-thumb:hover {
+    background: #888;           /* 悬停时变深 */
+  }
+  </style>
+<Base/>
+<div class="information">
+  <img src="/assets/background.png" alt="头像" class="avatar">
+  <a href="https://space.bilibili.com/1585405097?spm_id_from=333.1007.0.0" class="user-link">LouYu0-0</a>
+</div>
+
+<div class="chat-box">
+  <img id="HiroImg" src="/assets/Hiro_default.png" alt="Hiro" />
+  <textarea id="input" placeholder="输入（Enter键入）"></textarea>
+  <button id="sendBtn"></button>
+  <div id="output" class="response">
+    <span id="outputText">等待回答...</span>
+  </div>
+</div>
+
+<!--<script>-->
+<!--  const sendBtn = document.getElementById("sendBtn");-->
+<!--  const input = document.getElementById("input");-->
+<!--  const output = document.getElementById("output");-->
+<!--  const outputText =document.getElementById("outputText")-->
+<!--  const HiroImg = document.getElementById("HiroImg");-->
+<!--  sendBtn.addEventListener("click", async () => {-->
+<!--    const message = input.value.trim();-->
+<!--    if (!message) {-->
+<!--      outputText.textContent = "请输入内容(Enter to Send)";-->
+<!--      return;-->
+<!--    }-->
+<!--    output.style.display="flex";-->
+<!--    outputText.textContent="思考中..."-->
+<!--    try {-->
+<!--      const res = await fetch("/api/chat", {-->
+<!--        method: "POST",-->
+<!--        headers: { "Content-Type": "application/json" },-->
+<!--        body: JSON.stringify({ message })-->
+<!--      });-->
+
+<!--      const data = await res.json();-->
+<!--      if (data.success) {-->
+<!--        HiroImg.src="/src/assets/Hiro_output.png";-->
+<!--        outputText.textContent = data.content;-->
+<!--      } else {-->
+<!--        outputText.textContent = "调用失败：" + (data.error || "未知错误");-->
+<!--      }-->
+<!--    } catch (err) {-->
+<!--      outputText.textContent = "网络错误：" + err.message;-->
+<!--    }-->
+<!--  });-->
+<!--  output.addEventListener("click", () => {-->
+<!--    output.style.display = "none";-->
+<!--    HiroImg.src="/src/assets/Hiro_default.png";-->
+<!--  });-->
+<!--    input.addEventListener("keydown", (event) => {-->
+<!--      if (event.key === "Enter" && !event.shiftKey) {-->
+<!--        event.preventDefault(); // 阻止换行-->
+<!--        sendBtn.click(); // 模拟点击“发送”-->
+<!--      }-->
+<!--    });-->
+<!--</script>-->
+

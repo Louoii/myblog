@@ -1,0 +1,36 @@
+<html lang="en">
+<link rel="stylesheet" href="/src/styles/global.css">
+<style>
+    body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        background: url("/assets/start.png") no-repeat center center fixed;
+        background-size: cover;
+}
+    h1{
+        align-items: center;
+        font-size: large;
+        animation: blink 1s infinite;
+    }
+    @keyframes blink{
+        0%,50%,100%{opacity: 0}
+        25%,75%{opacity: 1}
+    }
+</style>
+<head>
+    <meta charset="UTF-8">
+    <title>Start Page</title>
+</head>
+<body>
+    <h1>点击任意位置继续</h1>
+    <script>
+        document.addEventListener("click", () => {
+            window.location.href = "/index.html"; // 跳转目标
+        });
+    </script>
+</body>
+</html>
