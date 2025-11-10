@@ -1,0 +1,61 @@
+---
+import BaseHead from "../components/BaseHead.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Background from "../assets/background.png";
+import BackgroundMusic from "../audio/backgroundmusic.ogg";
+---
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Blog</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow-x: hidden;
+      }
+
+      /* 背景层 */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("/myblog/assets/background.png"); /* 加 base 路径 */
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        z-index: -1;
+        pointer-events: none;
+      }
+
+      main {
+        position: relative;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+
+    <audio id="bgm" src="/myblog/audio/backgroundmusic.ogg" loop preload="auto"></audio>
+    <Footer />
+  </body>
+
+  <script>
+    const bgm = document.getElementById("bgm");
+    bgm.volume = 0.6;
+    document.addEventListener("click", () => {
+      bgm.play().catch(err => console.log("Autoplay blocked", err));
+    }, { once: true });
+  </script>
+</html>
+
+

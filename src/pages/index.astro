@@ -1,8 +1,5 @@
 ---
-import BaseHead from "../components/BaseHead.astro";
-import Header from "../components/Header.astro";
-import Footer from "../components/Footer.astro";
-import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import Layout from '../layouts/Layout.astro';
 import Aside from '../components/Aside.astro';
 import { getCollection } from "astro:content";
 import Content from "../components/Content.astro";
@@ -10,64 +7,42 @@ const posts = (await getCollection("blog")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
 );
 ---
-<html lang="en">
-  <head>
-    <BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-    <style>
-      * {
-        box-sizing: border-box;
-      }
+<style>
+  .content-wrap {
+      align-items: flex-start;
+      flex: 1 1 auto;
+      display: flex;
+      overflow: hidden; /* 滚动交给子元素 */
+      gap: 12px;
+  }
 
-      html {
-        margin: 0;
-        padding: 0;
-      }
+  .left {
+      position: fixed;       /* 固定在屏幕上 */
+      top: 6%;             /* 距离屏幕顶部 */
+      left: 4%;              /* 距离屏幕左边 */
+      width: 260px;          /* 固定宽度 */
+      padding: 20px;
+      color: #fff;
+      border-radius: 8px;
+  }
 
-      .content-wrap {
-        align-items: flex-start;
-        flex: 1 1 auto;
-        display: flex;
-        overflow: hidden; /* 滚动交给子元素 */
-        gap: 12px;
-      }
-
-      .left {
-        position: fixed;       /* 固定在屏幕上 */
-        top: 6%;             /* 距离屏幕顶部 */
-        left: 4%;              /* 距离屏幕左边 */
-        width: 260px;          /* 固定宽度 */
-        padding: 20px;
-        color: #fff;
-        border-radius: 8px;
-      }
-
-      .right {
-        margin-left:22%;
-        width: 100%;
-        margin-right: 10%;
-        background-size: cover;
-        padding: 0;
-        border-radius: 8px;
-      }
-
-    </style>
-  </head>
-  <body>
-    <Header />
-    <span>
-      <div class="content-wrap">
-        <div class="left">
-          <Aside />
-        </div>
-        <div class="right">
-          <Content/>
-        </div>
-      </div>
-    </span>
-    <Footer />
-  </body>
-
-</html>
-
-
+  .right {
+      margin-left:22%;
+      width: 100%;
+      margin-right: 10%;
+      background-size: cover;
+      padding: 0;
+      border-radius: 8px;
+  }
+</style>
+<Layout>
+  <div class="content-wrap">
+    <div class="left">
+      <Aside />
+    </div>
+    <div class="right">
+      <Content/>
+    </div>
+  </div>
+</Layout>
 

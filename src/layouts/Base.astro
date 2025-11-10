@@ -1,6 +1,5 @@
 ---
-import Background from "../assets/background.png";
-import BackgroundMusic from "../audio/backgroundmusic.ogg";
+
 ---
 
 <style>
@@ -23,14 +22,8 @@ body::before {
 </style>
 
 <!-- 背景音乐 -->
-<audio id="bgm" src={BackgroundMusic} loop preload="auto"></audio>
-<script>
-const bgm = document.getElementById("bgm");
-bgm.volume = 0.6;
-document.addEventListener("click", () => {
-  bgm.play().catch(err => console.log("Autoplay blocked", err));
-}, { once: true });
-</script>
+
+
 
 <!-- 页面内容 -->
 <slot />
